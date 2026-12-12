@@ -1,0 +1,171 @@
+/* ==========================================
+   ELITE RESTAURANT - STYLE.CSS
+   BIRIYANI | CHETTINAD | CHINESE | TANDOORI | BBQ
+   Kakkalur, Thiruvallur 602001
+   Theme: Dark Charcoal (#141414) • Lime Green (#8CE02C) • Warm Orange (#D9531E)
+=========================================== */
+
+:root {
+    --elite-bg: #141414;
+    --elite-logo-bg: #121212;
+    --elite-lime: #8CE02C;
+    --elite-orange: #D9531E;
+}
+
+/* Charcoal Chalkboard Subtle Texture */
+.charcoal-texture {
+    background-color: #141414;
+    background-image:
+        radial-gradient(circle at 18% 18%, rgba(140, 224, 44, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(217, 83, 30, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #161616 0%, #121212 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #121212;
+}
+::-webkit-scrollbar-thumb {
+    background: #8CE02C;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #D9531E;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Animations */
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+    animation: spinSlow 12s linear infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.05); }
+}
+.animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Glassmorphism utility */
+.glass-card {
+    background: rgba(20, 20, 20, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(140, 224, 44, 0.24);
+}
+
+.glass-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(140, 224, 44, 0.65);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.55), 0 8px 18px -6px rgba(140, 224, 44, 0.2);
+}
+
+/* Food Card Image Hover Zoom */
+.food-img-zoom {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.food-card:hover .food-img-zoom {
+    transform: scale(1.08);
+}
+
+/* Payment radio active styling */
+.payment-radio.active-payment {
+    border-color: #8CE02C !important;
+    background-color: rgba(140, 224, 44, 0.14) !important;
+    box-shadow: 0 0 0 1px rgba(217, 83, 30, 0.4);
+}
+
+/* Double Accent Divider Line (Menu Cover Motif) */
+.elite-double-rule {
+    border-top: 1px solid rgba(250, 204, 21, 0.55);
+    border-bottom: 1px solid rgba(217, 83, 30, 0.55);
+    height: 4px;
+}
+
+/* Light Mode Overrides */
+html.light body {
+    background-color: #f6f7f4 !important;
+    color: #141414 !important;
+    background-image: none !important;
+}
+html.light header {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    border-color: rgba(217, 83, 30, 0.25) !important;
+}
+html.light .bg-charcoal-950,
+html.light .bg-charcoal-900 {
+    background-color: #ffffff !important;
+}
+html.light .bg-charcoal-800 {
+    background-color: #eff2eb !important;
+    border-color: #d6dfd0 !important;
+}
+html.light .bg-charcoal-900\/85,
+html.light .bg-charcoal-900\/95,
+html.light .bg-charcoal-800\/80,
+html.light .bg-charcoal-800\/90 {
+    background-color: #ffffff !important;
+    border-color: #d6dfd0 !important;
+}
+html.light .text-white {
+    color: #141414 !important;
+}
+html.light .text-gray-200,
+html.light .text-gray-300,
+html.light .text-gray-400 {
+    color: #444a42 !important;
+}
+html.light .text-lime-400,
+html.light .text-lime-300 {
+    color: #4b830d !important;
+}
+html.light .text-charcoal-950 {
+    color: #121212 !important;
+}
+
+/* Printable Digital Invoice Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #invoice-modal,
+    #printable-invoice,
+    #printable-invoice * {
+        visibility: visible;
+    }
+    #invoice-modal {
+        position: static !important;
+        background: #fff !important;
+        padding: 0 !important;
+    }
+    #printable-invoice {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        color: #000 !important;
+        background: #fff !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+}

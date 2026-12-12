@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Restaurant | BIRIYANI • CHETTINAD • CHINESE • TANDOORI • BBQ | NEXABITE AI OS</title>
+    <meta name="description" content="Official Digital Dining & Ordering System for Elite Restaurant — Biriyani, Chettinad, Chinese, Tandoori & BBQ in Kakkalur, Thiruvallur 602001. Powered by NEXABITE AI OS.">
+    <meta name="theme-color" content="#141414">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        lime: {
+                            300: '#A5EB52',
+                            400: '#8CE02C',
+                            500: '#76C91B',
+                            600: '#5DA610',
+                            700: '#47800A',
+                            glow: '#8CE02C'
+                        },
+                        eliteOrange: {
+                            400: '#F06A35',
+                            500: '#D9531E',
+                            600: '#B84214',
+                            700: '#92320D'
+                        },
+                        charcoal: {
+                            950: '#121212',
+                            900: '#141414',
+                            800: '#1C1C1C',
+                            700: '#262626',
+                            600: '#353535'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Oswald', 'Outfit', 'sans-serif'],
+                        serifBrand: ['Playfair Display', 'Georgia', 'serif'],
+                        script: ['Dancing Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="charcoal-texture bg-charcoal-950 text-gray-100 selection:bg-lime-400 selection:text-charcoal-950 min-h-screen font-sans antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- ==========================================
+         1. SPLASH SCREEN
+    =========================================== -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center charcoal-texture bg-charcoal-950 text-white transition-opacity duration-700">
+        <div class="relative flex flex-col items-center px-6 text-center max-w-md w-full">
+            <!-- Animated Ambient Lime & Orange Glow -->
+            <div class="absolute -inset-10 bg-gradient-to-r from-eliteOrange-500/20 via-lime-400/15 to-eliteOrange-500/20 rounded-full blur-3xl animate-pulse"></div>
+            
+            <!-- Official Elite Restaurant Emblem (#121212 Badge + /elite-logo.png + SVG Star Fallback) -->
+            <div class="relative w-36 h-28 mb-4 p-2 rounded-2xl bg-[#121212] border border-eliteOrange-500/45 shadow-2xl shadow-eliteOrange-500/15 flex items-center justify-center transform transition duration-500 hover:scale-105 overflow-hidden">
+                <img src="/elite-logo.png" alt="Elite Restaurant Logo" class="w-full h-full object-contain rounded-xl" onerror="this.onerror=null; this.src='./public/elite-logo.png'; this.onerror=function(){ this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block'; };" />
+                <svg style="display:none;" viewBox="0 0 200 124" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elite Restaurant Star Logo">
+                    <g stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                        <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)"/>
+                        <path d="M26,97 Q92,116 176,86 Q130,88 78,88 Q45,88 26,97 Z"/>
+                    </g>
+                    <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)" fill="#38b000" stroke="#D9531E" stroke-width="4" stroke-linejoin="round"/>
+                    <text x="64" y="70" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                    <text x="64" y="70" fill="#D9531E" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                    <path d="M26,97 Q85,117 178,88 Q165,80 118,81 Q64,82 26,97 Z" fill="#18a320" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                    <text x="122" y="94" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">RESTAURANT</text>
+                </svg>
+            </div>
+
+            <h1 class="font-serifBrand text-4xl md:text-5xl font-bold tracking-tight text-center text-white leading-none">
+                Elite
+            </h1>
+            <div class="w-40 elite-double-rule my-2"></div>
+            <p class="font-serifBrand text-2xl font-bold text-white tracking-wide leading-none mb-3">Restaurant</p>
+            <div class="inline-block px-4 py-1.5 rounded-lg bg-eliteOrange-500 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] shadow-md mb-2">
+                BIRIYANI | CHETTINAD | CHINESE | TANDOORI | BBQ
+            </div>
+            <p class="text-xs text-lime-400 mb-6 flex items-center justify-center gap-1.5 font-medium">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Kakkalur, Thiruvallur 602001</span>
+            </p>
+            
+            <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal-800/80 border border-lime-400/30 text-xs text-lime-300 mb-6 backdrop-blur-md">
+                <i class="fa-solid fa-microchip text-lime-400 animate-spin-slow"></i>
+                <span>NEXABITE AI Hospitality OS</span>
+            </div>
+
+            <!-- Loading Bar -->
+            <div class="w-64 h-1.5 bg-charcoal-800 rounded-full overflow-hidden p-0.5 border border-lime-400/30 mb-3">
+                <div id="splash-progress" class="h-full bg-gradient-to-r from-eliteOrange-500 via-lime-400 to-lime-300 rounded-full w-0 transition-all duration-300"></div>
+            </div>
+            <p id="splash-status" class="text-xs text-gray-400 font-mono">Firing up Charcoal Grill & Dum Handi...</p>
+        </div>
+        
+        <button id="skip-splash-btn" class="absolute bottom-8 text-xs text-gray-400 hover:text-lime-400 underline underline-offset-4 tracking-wider transition">
+            Skip Intro
+        </button>
+    </div>
+
+    <!-- ==========================================
+         2. WELCOME SCREEN
+    =========================================== -->
+    <div id="welcome-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-between p-5 sm:p-6 bg-cover bg-center text-white hidden opacity-0 transition-opacity duration-500" style="background-image: linear-gradient(to bottom, rgba(18, 18, 18, 0.82), rgba(20, 20, 20, 0.96)), url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=1600&auto=format&fit=crop');">
+        <!-- Top Info Header -->
+        <div class="w-full max-w-4xl flex items-center justify-between pt-2 gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-16 h-12 rounded-xl bg-[#121212] border border-eliteOrange-500/45 p-1 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
+                    <img src="/elite-logo.png" alt="Elite Restaurant Logo" class="w-full h-full object-contain rounded-lg" onerror="this.onerror=null; this.src='./public/elite-logo.png'; this.onerror=function(){ this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block'; };" />
+                    <svg style="display:none;" viewBox="0 0 200 124" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elite Restaurant Star Logo">
+                        <g stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                            <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)"/>
+                            <path d="M26,97 Q92,116 176,86 Q130,88 78,88 Q45,88 26,97 Z"/>
+                        </g>
+                        <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)" fill="#38b000" stroke="#D9531E" stroke-width="4" stroke-linejoin="round"/>
+                        <text x="64" y="70" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                        <text x="64" y="70" fill="#D9531E" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                        <path d="M26,97 Q85,117 178,88 Q165,80 118,81 Q64,82 26,97 Z" fill="#18a320" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                        <text x="122" y="94" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">RESTAURANT</text>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="font-serifBrand text-lg font-bold text-white tracking-wide">Elite Restaurant</h2>
+                    <p class="text-[11px] text-gray-300"><span id="welcome-table-num-label" class="text-lime-400 font-semibold">Select Table</span> • Kakkalur, Thiruvallur</p>
+                </div>
+            </div>
+            
+            <!-- Quick Language Switch + Full Selector -->
+            <div class="flex items-center gap-2">
+                <button onclick="selectLanguage(state.activeLanguage === 'ta' ? 'en' : 'ta')" class="px-3 py-1.5 rounded-xl bg-lime-400/15 hover:bg-lime-400/25 border border-lime-400/40 text-lime-300 text-xs font-bold transition">
+                    EN / தமிழ்
+                </button>
+                <button onclick="openLanguageModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-xs font-medium transition">
+                    <i class="fa-solid fa-globe text-lime-400"></i>
+                    <span id="current-lang-welcome">English</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Center Welcome Splash Banner Card -->
+        <div class="w-full max-w-xl my-auto text-center p-6 sm:p-8 rounded-3xl bg-[#121212]/90 border border-eliteOrange-500/40 shadow-2xl backdrop-blur-2xl">
+            <div class="w-28 h-20 mx-auto mb-3 p-1.5 rounded-2xl bg-[#121212] border border-lime-400/35 flex items-center justify-center shadow-lg overflow-hidden">
+                <img src="/elite-logo.png" alt="Elite Restaurant Logo" class="w-full h-full object-contain rounded-xl" onerror="this.onerror=null; this.src='./public/elite-logo.png'; this.onerror=function(){ this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block'; };" />
+                <svg style="display:none;" viewBox="0 0 200 124" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elite Restaurant Star Logo">
+                    <g stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                        <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)"/>
+                        <path d="M26,97 Q92,116 176,86 Q130,88 78,88 Q45,88 26,97 Z"/>
+                    </g>
+                    <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)" fill="#38b000" stroke="#D9531E" stroke-width="4" stroke-linejoin="round"/>
+                    <text x="64" y="70" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                    <text x="64" y="70" fill="#D9531E" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                    <path d="M26,97 Q85,117 178,88 Q165,80 118,81 Q64,82 26,97 Z" fill="#18a320" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                    <text x="122" y="94" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">RESTAURANT</text>
+                </svg>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-eliteOrange-500 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-3 shadow">
+                BIRIYANI | CHETTINAD | CHINESE | TANDOORI | BBQ
+            </div>
+            <h1 class="font-display text-3xl md:text-4xl font-bold tracking-wide uppercase text-white mb-2 leading-tight" data-i18n="welcome_title">
+                Welcome to Elite Restaurant
+            </h1>
+            <p class="text-gray-300 text-xs sm:text-sm mb-6 max-w-md mx-auto leading-relaxed" data-i18n="welcome_subtitle">
+                Authentic Dum Biriyani, fiery Chettinad masalas, sizzling Chinese starters & smoky Charcoal BBQ in Kakkalur, Thiruvallur.
+            </p>
+
+            <!-- Table Number Input / Quick Pills -->
+            <div class="mb-6 max-w-sm mx-auto space-y-2.5">
+                <label class="block text-xs text-gray-300 font-medium" data-i18n="table_select">Confirm Your Table Number</label>
+                <div class="relative">
+                    <i class="fa-solid fa-chair absolute left-3.5 top-1/2 -translate-y-1/2 text-lime-400 text-sm"></i>
+                    <input type="text" id="welcome-table-num" placeholder="e.g. Table 5" class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-charcoal-800/90 border border-lime-400/35 text-white text-center text-sm font-semibold focus:outline-none focus:border-lime-400 transition">
+                </div>
+                <div class="flex items-center justify-center gap-2 text-[11px]">
+                    <button type="button" onclick="updateTableNumber('1'); showToast('Table 1 Selected')" class="px-2.5 py-1 rounded-lg bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-gray-200 transition">T-1</button>
+                    <button type="button" onclick="updateTableNumber('3'); showToast('Table 3 Selected')" class="px-2.5 py-1 rounded-lg bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-gray-200 transition">T-3</button>
+                    <button type="button" onclick="updateTableNumber('5'); showToast('Table 5 Selected')" class="px-2.5 py-1 rounded-lg bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-gray-200 transition">T-5</button>
+                    <button type="button" onclick="updateTableNumber('8'); showToast('Table 8 Selected')" class="px-2.5 py-1 rounded-lg bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-gray-200 transition">T-8</button>
+                    <button type="button" onclick="updateTableNumber('VIP-1'); showToast('VIP-1 Selected')" class="px-2.5 py-1 rounded-lg bg-charcoal-800 border border-eliteOrange-500/50 hover:border-lime-400 text-eliteOrange-400 font-bold transition">VIP-1</button>
+                </div>
+            </div>
+
+            <!-- Start Ordering CTA Button -->
+            <button id="start-ordering-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-lime-400 via-lime-500 to-lime-400 hover:from-lime-300 hover:to-lime-400 text-charcoal-950 font-extrabold text-base tracking-wide shadow-lg shadow-lime-400/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3">
+                <span data-i18n="start_ordering">START ORDERING NOW</span>
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+        </div>
+
+        <!-- Footer OS Tagline -->
+        <div class="text-center pb-2 text-xs text-gray-400 flex flex-wrap items-center justify-center gap-2">
+            <span>Kakkalur, Thiruvallur 602001</span>
+            <span>•</span>
+            <span>Powered by <span class="font-semibold text-lime-400 tracking-wider">NEXABITE AI OS</span></span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         3. MAIN APP CONTAINER
+    =========================================== -->
+    <div id="app-container" class="min-h-screen hidden flex flex-col">
+
+        <!-- HEADER / NAVIGATION BAR -->
+        <header class="sticky top-0 z-30 bg-[#121212]/95 backdrop-blur-xl border-b border-lime-400/20 transition-all">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+                
+                <!-- Brand Logo (#121212 Emblem + /elite-logo.png + SVG Fallback) & Clickable Table Badge -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-16 h-12 rounded-xl bg-[#121212] border border-eliteOrange-500/50 p-1 flex items-center justify-center shadow-md cursor-pointer shrink-0 overflow-hidden hover:border-lime-400 transition" onclick="navigateTo('home')" title="Elite Restaurant Home">
+                        <img src="/elite-logo.png" alt="Elite Restaurant Logo" class="w-full h-full object-contain rounded-lg" onerror="this.onerror=null; this.src='./public/elite-logo.png'; this.onerror=function(){ this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block'; };" />
+                        <svg style="display:none;" viewBox="0 0 200 124" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elite Restaurant Star Logo">
+                            <g stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                                <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)"/>
+                                <path d="M26,97 Q92,116 176,86 Q130,88 78,88 Q45,88 26,97 Z"/>
+                            </g>
+                            <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)" fill="#38b000" stroke="#D9531E" stroke-width="4" stroke-linejoin="round"/>
+                            <text x="64" y="70" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                            <text x="64" y="70" fill="#D9531E" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                            <path d="M26,97 Q85,117 178,88 Q165,80 118,81 Q64,82 26,97 Z" fill="#18a320" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                            <text x="122" y="94" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">RESTAURANT</text>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="font-display text-base sm:text-lg font-bold tracking-wider text-white flex items-center gap-2 uppercase truncate cursor-pointer" onclick="navigateTo('home')">
+                            <span class="text-lime-400">ELITE</span> RESTAURANT
+                            <span class="hidden lg:inline-block text-[9px] font-sans px-2 py-0.5 rounded-full bg-eliteOrange-500/20 text-eliteOrange-400 border border-eliteOrange-500/40 font-bold">KAKKALUR</span>
+                        </h1>
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5">
+                            <span class="inline-block w-2 h-2 rounded-full bg-lime-400 animate-pulse shrink-0"></span>
+                            <button onclick="openTableSelectModal()" class="hover:text-lime-400 font-semibold text-gray-200 underline decoration-lime-400/40 underline-offset-2 truncate">
+                                <span id="header-table-num">Select Table</span>
+                            </button>
+                            <span class="hidden sm:inline">•</span>
+                            <span class="hidden sm:inline text-lime-400 truncate" data-i18n="vip_lounge">Kakkalur, Thiruvallur</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Search Input Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-3 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input type="text" id="desktop-search" placeholder="Search biriyani, tandoori, chilly chicken, naan..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-charcoal-800/90 border border-charcoal-600 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-lime-400 transition">
+                    <button id="clear-search-btn" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white hidden">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Right Action Bar Buttons -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    
+                    <!-- Live Order Tracker Trigger (Visible once an order is active) -->
+                    <button id="header-track-btn" onclick="openOrderTracking()" class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-xs font-bold text-emerald-300 animate-pulse transition">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                        <span class="hidden sm:inline" data-i18n="track_order">Track Order</span>
+                    </button>
+
+                    <!-- Theme Toggle Button -->
+                    <button onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400/60 text-xs transition flex items-center justify-center">
+                        <i id="theme-icon" class="fa-solid fa-moon text-gray-300"></i>
+                    </button>
+
+                    <!-- Language Selector Badge -->
+                    <button onclick="openLanguageModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400/60 text-xs font-semibold text-gray-200 transition">
+                        <i class="fa-solid fa-globe text-lime-400"></i>
+                        <span id="current-lang-code">EN</span>
+                    </button>
+
+                    <!-- Call Waiter Button -->
+                    <button onclick="openCallWaiterModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-lime-500/30 text-xs font-bold text-white shadow-md transition">
+                        <i class="fa-solid fa-bell text-lime-400"></i>
+                        <span data-i18n="call_waiter">Call Waiter</span>
+                    </button>
+
+                    <!-- Request Bill Button -->
+                    <button onclick="openRequestBillModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal-800 hover:bg-lime-500/15 border border-lime-400/35 text-xs font-bold text-lime-400 transition">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span data-i18n="request_bill">Request Bill</span>
+                    </button>
+
+                    <!-- Cart Drawer Trigger Button -->
+                    <button onclick="openCartDrawer()" class="relative p-2.5 rounded-xl bg-gradient-to-r from-lime-500 to-lime-400 hover:from-lime-400 hover:to-lime-300 text-charcoal-950 font-extrabold shadow-lg shadow-lime-500/20 transition transform active:scale-95 flex items-center justify-center">
+                        <i class="fa-solid fa-basket-shopping text-base"></i>
+                        <span id="cart-count-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold border-2 border-charcoal-950 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN BODY CONTENT -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+            <!-- HERO BRAND BANNER (Matching Official Elite Restaurant Menu Cover) -->
+            <section class="relative rounded-3xl overflow-hidden border border-eliteOrange-500/35 bg-[#121212] shadow-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="absolute inset-0 bg-gradient-to-r from-[#121212] via-[#141414]/95 to-eliteOrange-700/20 pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left max-w-2xl">
+                    <div class="w-28 h-22 p-1.5 rounded-2xl bg-[#121212] border border-eliteOrange-500/50 shadow-xl shrink-0 overflow-hidden">
+                        <img src="/elite-logo.png" alt="Elite Restaurant Logo" class="w-full h-full object-contain rounded-xl" onerror="this.onerror=null; this.src='./public/elite-logo.png'; this.onerror=function(){ this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block'; };" />
+                        <svg style="display:none;" viewBox="0 0 200 124" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elite Restaurant Star Logo">
+                            <g stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                                <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)"/>
+                                <path d="M26,97 Q92,116 176,86 Q130,88 78,88 Q45,88 26,97 Z"/>
+                            </g>
+                            <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)" fill="#38b000" stroke="#D9531E" stroke-width="4" stroke-linejoin="round"/>
+                            <text x="64" y="70" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                            <text x="64" y="70" fill="#D9531E" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                            <path d="M26,97 Q85,117 178,88 Q165,80 118,81 Q64,82 26,97 Z" fill="#18a320" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                            <text x="122" y="94" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">RESTAURANT</text>
+                        </svg>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-400/15 border border-lime-400/40 text-lime-400 text-[11px] font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-lime-400 animate-ping"></span>
+                            <span>Official QR Table Ordering</span>
+                        </div>
+                        <h2 class="font-serifBrand text-3xl sm:text-4xl font-bold text-white tracking-wide leading-tight">
+                            Elite <span class="text-lime-400">Restaurant</span>
+                        </h2>
+                        <div class="inline-block px-3 py-1 rounded-md bg-eliteOrange-500 text-white text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow">
+                            BIRIYANI | CHETTINAD | CHINESE | TANDOORI | BBQ
+                        </div>
+                        <p class="text-xs text-gray-400 flex items-center justify-center sm:justify-start gap-2 pt-0.5">
+                            <i class="fa-solid fa-location-dot text-eliteOrange-400"></i>
+                            <span>Kakkalur, Thiruvallur 602001 • Freshly Cooked in ~20 Mins</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="relative z-10 flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 shrink-0">
+                    <button onclick="openTableSelectModal()" class="px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-eliteOrange-500/50 text-xs font-bold text-white flex items-center gap-2 transition">
+                        <i class="fa-solid fa-qrcode text-eliteOrange-400"></i>
+                        <span id="banner-table-btn">Table Setup</span>
+                    </button>
+                    <button onclick="selectLanguage(state.activeLanguage === 'ta' ? 'en' : 'ta')" class="px-4 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-charcoal-950 font-extrabold text-xs shadow-lg shadow-lime-400/20 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-language"></i>
+                        <span>தமிழ் / EN</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- MOBILE SEARCH & QUICK SERVICE BAR -->
+            <div class="md:hidden space-y-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                    <input type="text" id="mobile-search" placeholder="Search biriyani, BBQ, chettinad, naan..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-600 text-xs text-white focus:outline-none focus:border-lime-400">
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-[11px]">
+                    <button onclick="openCallWaiterModal()" class="py-2 px-2 rounded-xl bg-charcoal-800 border border-charcoal-600 text-gray-200 font-semibold flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-bell text-lime-400"></i> <span data-i18n="call_waiter">Call Waiter</span>
+                    </button>
+                    <button onclick="openRequestBillModal()" class="py-2 px-2 rounded-xl bg-charcoal-800 border border-lime-500/35 text-lime-300 font-semibold flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-receipt"></i> <span data-i18n="request_bill">Bill</span>
+                    </button>
+                    <button onclick="openOrderTracking()" class="py-2 px-2 rounded-xl bg-charcoal-800 border border-charcoal-600 text-emerald-300 font-semibold flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-stopwatch"></i> <span data-i18n="track_order">Tracker</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TODAY'S SPECIAL CHEF CAROUSEL -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2 uppercase tracking-wide">
+                            <i class="fa-solid fa-crown text-lime-400"></i>
+                            <span data-i18n="todays_special">Elite Chef Specials</span>
+                        </h2>
+                        <p class="text-xs text-gray-400" data-i18n="todays_special_desc">Signature Biriyanis, Charcoal Tandoori & Chettinad house favorites</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="scrollCarousel('special-carousel', -1)" class="w-8 h-8 rounded-full bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-gray-300 hover:text-white flex items-center justify-center text-xs transition">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollCarousel('special-carousel', 1)" class="w-8 h-8 rounded-full bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-gray-300 hover:text-white flex items-center justify-center text-xs transition">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carousel Horizon Slider -->
+                <div id="special-carousel" class="flex gap-4 overflow-x-auto no-scrollbar pb-2 scroll-smooth">
+                    <!-- Dynamic Carousel items rendered by JS -->
+                </div>
+            </section>
+
+            <!-- CATEGORY FILTER TABS -->
+            <section class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="font-display text-lg font-bold text-white flex items-center gap-2 uppercase tracking-wide">
+                        <i class="fa-solid fa-list-ul text-lime-400"></i>
+                        <span data-i18n="explore_categories">Explore Menu Categories</span>
+                    </h3>
+                    
+                    <!-- Diet, Chef & Favorites Toggles -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <button id="filter-all" onclick="setDietFilter('all')" class="px-3 py-1.5 rounded-xl border border-lime-400 bg-lime-400/20 text-lime-300 font-semibold transition">All</button>
+                        <button id="filter-veg" onclick="setDietFilter('veg')" class="px-3 py-1.5 rounded-xl border border-charcoal-600 bg-charcoal-800 text-gray-300 hover:border-lime-400/50 transition">Veg 🌱</button>
+                        <button id="filter-nonveg" onclick="setDietFilter('nonveg')" class="px-3 py-1.5 rounded-xl border border-charcoal-600 bg-charcoal-800 text-gray-300 hover:border-lime-400/50 transition">Non-Veg 🍖</button>
+                        <button id="filter-chef" onclick="toggleChefFilter()" class="px-3 py-1.5 rounded-xl border border-charcoal-600 bg-charcoal-800 text-lime-300 hover:border-lime-400/50 transition">Chef Spl ⭐</button>
+                        <button id="filter-fav" onclick="filterFavorites()" class="px-3 py-1.5 rounded-xl border border-charcoal-600 bg-charcoal-800 text-rose-300 hover:border-rose-400/50 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-heart text-rose-400"></i>
+                            <span>Saved</span>
+                            <span id="fav-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Horizontal Scrollable Category Bar -->
+                <div id="categories-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+                    <!-- Dynamic categories rendered by JS -->
+                </div>
+            </section>
+
+            <!-- MENU GRID HEADER & SORTING -->
+            <section class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-charcoal-700 pb-3">
+                    <h3 id="active-category-label" class="font-display text-lg font-bold text-white uppercase tracking-wide">All Menu Items</h3>
+                    <div class="flex items-center gap-2 text-xs text-gray-400">
+                        <span data-i18n="sort_by">Sort By:</span>
+                        <select id="sort-select" onchange="state.sortBy = this.value; renderMenu();" class="bg-charcoal-800 border border-charcoal-600 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-lime-400">
+                            <option value="popular">Popularity</option>
+                            <option value="rating">Top Rated ⭐</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="prep-time">Fastest Prep Time ⏱️</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- FOOD ITEMS GRID -->
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Food Cards rendered dynamically by script.js -->
+                </div>
+
+                <!-- EMPTY SEARCH STATE -->
+                <div id="empty-menu-state" class="hidden py-16 text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-charcoal-800 border border-lime-400/30 flex items-center justify-center text-lime-400 text-2xl">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h4 class="font-display text-lg font-bold text-white uppercase">No Matching Dishes Found</h4>
+                    <p class="text-xs text-gray-400 max-w-sm mx-auto">Try clearing your search keywords or resetting the category filter.</p>
+                    <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-lime-400 text-charcoal-950 font-bold text-xs hover:bg-lime-300 transition">Show Full Menu</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-charcoal-950 border-t border-charcoal-800 py-8 text-xs text-gray-400">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+                <div class="flex flex-col sm:flex-row items-center gap-3">
+                    <div class="w-12 h-9 rounded-xl bg-[#121212] border border-eliteOrange-500/45 p-0.5 flex items-center justify-center overflow-hidden">
+                        <img src="/elite-logo.png" alt="Elite Restaurant Logo" class="w-full h-full object-contain rounded-lg" onerror="this.onerror=null; this.src='./public/elite-logo.png'; this.onerror=function(){ this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block'; };" />
+                        <svg style="display:none;" viewBox="0 0 200 124" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elite Restaurant Star Logo">
+                            <g stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                                <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)"/>
+                                <path d="M26,97 Q92,116 176,86 Q130,88 78,88 Q45,88 26,97 Z"/>
+                            </g>
+                            <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)" fill="#38b000" stroke="#D9531E" stroke-width="4" stroke-linejoin="round"/>
+                            <text x="64" y="70" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                            <text x="64" y="70" fill="#D9531E" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                            <path d="M26,97 Q85,117 178,88 Q165,80 118,81 Q64,82 26,97 Z" fill="#18a320" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                            <text x="122" y="94" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">RESTAURANT</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-white tracking-wide uppercase">ELITE RESTAURANT — KAKKALUR, THIRUVALLUR 602001</span>
+                        <span class="block text-[11px] text-lime-400/90">BIRIYANI | CHETTINAD | CHINESE | TANDOORI | BBQ • NEXABITE AI OS</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+                    <span>Open Daily: 11:30 AM – 11:30 PM</span>
+                    <span>GSTIN: 33ELITE6020A1Z5</span>
+                    <button onclick="shareMenu()" class="text-lime-400 hover:underline font-semibold">
+                        <i class="fa-solid fa-share-nodes"></i> <span data-i18n="share">Share Menu</span>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==========================================
+         4. MODALS & DRAWERS
+    =========================================== -->
+
+    <!-- A. CART DRAWER MODAL -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="w-full max-w-md bg-charcoal-900 border-l border-lime-500/30 h-full flex flex-col transform translate-x-full transition-transform duration-300">
+            <!-- Header -->
+            <div class="p-5 border-b border-charcoal-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping text-lime-400 text-lg"></i>
+                    <h3 class="font-display text-lg font-bold text-white uppercase tracking-wide" data-i18n="cart_title">Your Order Basket</h3>
+                    <span id="cart-item-count" class="px-2 py-0.5 rounded-full bg-lime-400/20 text-lime-300 text-xs font-bold">0</span>
+                </div>
+                <button onclick="closeCartDrawer()" class="text-gray-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Items Stream -->
+            <div id="cart-items-container" class="flex-1 p-5 overflow-y-auto space-y-3">
+                <!-- Cart items rendered dynamically -->
+            </div>
+
+            <!-- Coupon Input -->
+            <div class="p-4 bg-charcoal-950 border-t border-charcoal-800 space-y-2">
+                <div class="flex gap-2">
+                    <input type="text" id="coupon-input" placeholder="Promo Code (e.g. ELITE20 or ELITE10)" class="flex-1 px-3 py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 text-xs text-white focus:border-lime-400 focus:outline-none uppercase">
+                    <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-lime-400/15 text-lime-300 border border-lime-400/40 text-xs font-bold hover:bg-lime-400/25 transition">Apply</button>
+                </div>
+                <p id="coupon-msg" class="text-[11px] text-lime-400 hidden"></p>
+            </div>
+
+            <!-- Bill Calculations Summary -->
+            <div class="p-5 bg-charcoal-950 border-t border-charcoal-800 space-y-2 text-xs">
+                <div class="flex justify-between text-gray-400">
+                    <span data-i18n="subtotal">Subtotal</span>
+                    <strong id="cart-subtotal" class="text-white">₹0</strong>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <span data-i18n="gst">GST (5%)</span>
+                    <span id="cart-gst">₹0</span>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <span data-i18n="service_charge">Service Charge (2.5%)</span>
+                    <span id="cart-service">₹0</span>
+                </div>
+                <div id="discount-row" class="hidden flex justify-between text-lime-400">
+                    <span data-i18n="discount">Promo Discount</span>
+                    <span id="cart-discount">-₹0</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-white border-t border-charcoal-800 pt-3 mt-2">
+                    <span data-i18n="grand_total">Grand Total</span>
+                    <strong id="cart-grandtotal" class="text-lime-400">₹0</strong>
+                </div>
+
+                <!-- Checkout CTA Button -->
+                <button onclick="proceedToCheckout()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-lime-500 to-lime-400 hover:from-lime-400 hover:to-lime-300 text-charcoal-950 font-extrabold text-sm shadow-lg shadow-lime-500/20 transition flex items-center justify-center gap-2 mt-2">
+                    <span data-i18n="checkout">Proceed to Checkout</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- A2. FOOD DETAIL MODAL -->
+    <div id="food-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-xl bg-charcoal-900 border border-lime-500/35 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+            <button onclick="closeFoodDetail()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center border border-white/15 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="relative h-56 sm:h-64 bg-charcoal-950 shrink-0">
+                <img id="detail-img" src="" alt="Dish Image" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
+                    <div>
+                        <span id="detail-category" class="inline-block px-2.5 py-0.5 rounded-full bg-lime-400/20 border border-lime-400/40 text-lime-300 text-[10px] font-bold uppercase mb-1.5">Biriyani</span>
+                        <h3 id="detail-title" class="font-display text-xl sm:text-2xl font-bold text-white leading-tight uppercase">Dish Name</h3>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div id="detail-price" class="text-2xl font-extrabold text-lime-400">₹0</div>
+                        <div class="text-xs text-amber-400 font-semibold"><i class="fa-solid fa-star"></i> <span id="detail-rating">4.8</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs">
+                <p id="detail-desc" class="text-sm text-gray-300 leading-relaxed"></p>
+
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="p-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700">
+                        <span class="block text-[10px] text-gray-400">Prep Time</span>
+                        <strong id="detail-prep" class="text-lime-300">18 mins</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700">
+                        <span class="block text-[10px] text-gray-400">Energy</span>
+                        <strong id="detail-cal" class="text-white">540 kcal</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700">
+                        <span class="block text-[10px] text-gray-400">Spice Level</span>
+                        <strong id="detail-spice" class="text-amber-400">Medium</strong>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-charcoal-800/80 border border-charcoal-700 space-y-1">
+                    <span class="text-[10px] uppercase tracking-wider text-gray-400 font-bold block">Key Ingredients</span>
+                    <p id="detail-ingredients" class="text-gray-200"></p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-lime-500/10 border border-lime-500/30 flex items-start gap-2.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-lime-400 mt-0.5"></i>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-lime-300 font-bold block">NEXABITE AI Pairing Tip</span>
+                        <p id="detail-ai-pairing" class="text-gray-200 mt-0.5"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-5 bg-charcoal-950 border-t border-charcoal-800 flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center border border-lime-400/50 rounded-xl bg-charcoal-800 p-1">
+                    <button onclick="changeDetailQty(-1)" class="w-8 h-8 rounded-lg hover:bg-lime-400/20 text-lime-400 font-bold text-sm">-</button>
+                    <span id="detail-qty" class="w-8 text-center font-bold text-white text-sm">1</span>
+                    <button onclick="changeDetailQty(1)" class="w-8 h-8 rounded-lg hover:bg-lime-400/20 text-lime-400 font-bold text-sm">+</button>
+                </div>
+                <button id="detail-add-btn" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-lime-500 to-lime-400 hover:from-lime-400 hover:to-lime-300 text-charcoal-950 font-extrabold text-sm shadow-lg shadow-lime-500/20 transition">
+                    Add to Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- B. CHECKOUT MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-lg bg-charcoal-900 border border-lime-500/35 rounded-3xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto no-scrollbar">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="border-b border-charcoal-800 pb-3">
+                <h3 class="font-display text-xl font-bold text-white uppercase tracking-wide" data-i18n="checkout_title">Dining Checkout</h3>
+                <p class="text-xs text-gray-400">Elite Restaurant • Kakkalur, Thiruvallur</p>
+            </div>
+
+            <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Customer Full Name *</label>
+                    <input type="text" id="cust-name" required placeholder="e.g. Karthik Raja" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-600 text-xs text-white focus:border-lime-400 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1">Table Number *</label>
+                        <input type="text" id="cust-table" required placeholder="e.g. Table 5" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-600 text-xs text-white focus:border-lime-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1">Phone Number *</label>
+                        <input type="tel" id="cust-phone" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-600 text-xs text-white focus:border-lime-400 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Chef / Kitchen Instructions (Optional)</label>
+                    <input type="text" id="cust-notes" placeholder="e.g. Medium spicy, extra raita & mint chutney" class="w-full px-3.5 py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 text-xs text-white focus:border-lime-400 focus:outline-none">
+                </div>
+
+                <!-- Payment Options -->
+                <div>
+                    <label class="block text-xs text-gray-300 mb-2">Select Payment Method</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label onclick="selectPaymentOption(this)" class="cursor-pointer p-3 rounded-xl border border-charcoal-600 bg-charcoal-800 hover:border-lime-400 text-center space-y-1 block transition payment-radio active-payment">
+                            <input type="radio" name="payment" value="upi" checked class="hidden">
+                            <i class="fa-solid fa-qrcode text-lime-400 block text-lg"></i>
+                            <span class="text-[11px] font-bold text-white block">UPI / QR</span>
+                        </label>
+                        <label onclick="selectPaymentOption(this)" class="cursor-pointer p-3 rounded-xl border border-charcoal-600 bg-charcoal-800 hover:border-lime-400 text-center space-y-1 block transition payment-radio">
+                            <input type="radio" name="payment" value="card" class="hidden">
+                            <i class="fa-solid fa-credit-card text-sky-400 block text-lg"></i>
+                            <span class="text-[11px] font-bold text-white block">Card</span>
+                        </label>
+                        <label onclick="selectPaymentOption(this)" class="cursor-pointer p-3 rounded-xl border border-charcoal-600 bg-charcoal-800 hover:border-lime-400 text-center space-y-1 block transition payment-radio">
+                            <input type="radio" name="payment" value="cash" class="hidden">
+                            <i class="fa-solid fa-money-bill-wave text-emerald-400 block text-lg"></i>
+                            <span class="text-[11px] font-bold text-white block">Cash</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-charcoal-800 border border-charcoal-700 flex items-center justify-between text-xs">
+                    <span class="text-gray-400">Total Amount Payable:</span>
+                    <strong id="checkout-total-payable" class="text-base text-lime-400 font-extrabold">₹0</strong>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-lime-500 to-lime-400 hover:from-lime-400 hover:to-lime-300 text-charcoal-950 font-extrabold text-sm shadow-lg shadow-lime-500/20 transition">
+                    Confirm & Send to Kitchen
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- C. 20-MINUTE DYNAMIC ANTIGRAVITY KITCHEN TRACKER MODAL -->
+    <div id="tracking-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-lg hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-xl bg-charcoal-900 border border-lime-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto no-scrollbar">
+            <button onclick="closeTrackingModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <!-- Header Title & Sync Indicator -->
+            <div class="text-center space-y-1.5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-400/10 border border-lime-400/35 text-lime-300 text-[11px] font-bold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-lime-400 animate-ping"></span>
+                    <span>20-Minute Live Kitchen Sync</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide" data-i18n="tracker_title">Live Kitchen Progress</h3>
+                <p class="text-xs text-gray-400">Order: <strong id="tracking-order-id" class="text-lime-400 font-mono">#EL-89241</strong> • <span id="tracking-table-label">Table 5</span></p>
+            </div>
+
+            <!-- Kitchen Queue Load & Live Countdown Box -->
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-charcoal-800 to-charcoal-950 border border-lime-500/30 text-center space-y-3 relative overflow-hidden shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs border-b border-charcoal-700 pb-2.5">
+                    <span id="kitchen-load-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase">
+                        <i class="fa-solid fa-microchip"></i> Kitchen Queue: Normal Load (20 Mins)
+                    </span>
+                    
+                    <div class="flex gap-1">
+                        <button onclick="setKitchenLoad('normal')" class="px-2 py-0.5 rounded-lg bg-charcoal-900 border border-charcoal-600 text-[10px] text-emerald-400 hover:border-emerald-400">Normal</button>
+                        <button onclick="setKitchenLoad('peak')" class="px-2 py-0.5 rounded-lg bg-charcoal-900 border border-charcoal-600 text-[10px] text-lime-300 hover:border-lime-400">Peak (+5m)</button>
+                        <button onclick="setKitchenLoad('heavy')" class="px-2 py-0.5 rounded-lg bg-charcoal-900 border border-charcoal-600 text-[10px] text-rose-400 hover:border-rose-400">Heavy (+10m)</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-[10px] text-gray-400 uppercase tracking-widest block font-mono">ESTIMATED SERVING TIMER</span>
+                    <div id="tracking-timer" class="font-mono text-4xl sm:text-5xl font-extrabold text-lime-400 tracking-wider">18:00</div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-charcoal-900 rounded-full overflow-hidden border border-charcoal-700 p-0.5">
+                    <div id="tracking-progress-bar" class="h-full bg-gradient-to-r from-lime-600 via-lime-400 to-emerald-400 rounded-full transition-all duration-500 w-[25%]"></div>
+                </div>
+            </div>
+
+            <!-- 4-STAGE VISUAL PROGRESS PIPELINE -->
+            <div class="space-y-2.5">
+                <div id="stage-sent" class="flex items-center gap-3 p-3 rounded-xl bg-charcoal-800/80 border border-emerald-500/40 text-emerald-400 text-xs">
+                    <div class="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-500 flex items-center justify-center font-bold text-xs shrink-0">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-bold flex items-center justify-between">
+                            <span data-i18n="stage_1">Stage 1: Order Sent</span>
+                            <span class="text-[10px] text-emerald-400 font-mono">0:00</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400">KOT ticket received at Elite Restaurant kitchen</p>
+                    </div>
+                </div>
+
+                <div id="stage-prep" class="flex items-center gap-3 p-3 rounded-xl bg-charcoal-800/80 border border-lime-400/50 text-lime-300 text-xs animate-pulse">
+                    <div class="w-7 h-7 rounded-full bg-lime-400/20 border border-lime-400 flex items-center justify-center font-bold text-xs shrink-0">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-bold flex items-center justify-between">
+                            <span data-i18n="stage_2">Stage 2: Kitchen Prep & Tandoor</span>
+                            <span class="text-[10px] text-lime-300 font-mono">5:00</span>
+                        </div>
+                        <p class="text-[11px] text-gray-300">Biriyani dum & Chettinad spices sizzling hot</p>
+                    </div>
+                </div>
+
+                <div id="stage-plating" class="flex items-center gap-3 p-3 rounded-xl bg-charcoal-950/50 border border-charcoal-700 text-gray-500 text-xs">
+                    <div class="w-7 h-7 rounded-full bg-charcoal-800 border border-charcoal-600 flex items-center justify-center font-bold text-xs shrink-0">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-bold text-gray-400 flex items-center justify-between">
+                            <span data-i18n="stage_3">Stage 3: Plating & Garnish</span>
+                            <span class="text-[10px] text-gray-500 font-mono">15:00</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500">Fresh raita, mint chutney & chef plating pass</p>
+                    </div>
+                </div>
+
+                <div id="stage-ready" class="flex items-center gap-3 p-3 rounded-xl bg-charcoal-950/50 border border-charcoal-700 text-gray-500 text-xs">
+                    <div class="w-7 h-7 rounded-full bg-charcoal-800 border border-charcoal-600 flex items-center justify-center font-bold text-xs shrink-0">
+                        <i class="fa-solid fa-bell-concierge"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-bold text-gray-400 flex items-center justify-between">
+                            <span data-i18n="stage_4">Stage 4: Ready for Table</span>
+                            <span class="text-[10px] text-gray-500 font-mono">20:00</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500">Waitstaff delivering fresh to your table</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KITCHEN STAFF +5 MIN DELAY BUFFER ACTION -->
+            <button onclick="addKitchenDelayBuffer()" class="w-full py-2.5 rounded-xl bg-charcoal-800 border border-lime-400/35 text-lime-300 text-xs font-bold hover:bg-lime-400/10 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left"></i> +5 Min Kitchen Delay Buffer (Peak Hour)
+            </button>
+
+            <div class="flex gap-2 pt-1">
+                <button onclick="openCallWaiterModal()" class="flex-1 py-3 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-xs text-gray-200 font-bold transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-bell text-lime-400"></i> Ping Waiter
+                </button>
+                <button onclick="closeTrackingModal()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-lime-500 to-lime-400 text-charcoal-950 text-xs font-extrabold hover:from-lime-400 transition">
+                    Return to Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- D. PAYMENT SUCCESS MODAL -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-md bg-charcoal-900 border border-lime-500/40 rounded-3xl p-6 shadow-2xl text-center space-y-5">
+            <div class="w-16 h-16 mx-auto rounded-full bg-lime-400/20 border-2 border-lime-400 text-lime-400 flex items-center justify-center text-2xl animate-bounce">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h3 class="font-display text-2xl font-bold text-white uppercase">Order Confirmed!</h3>
+                <p class="text-xs text-gray-300 mt-1">Thank you for dining at Elite Restaurant, Kakkalur!</p>
+                <p class="text-xs text-lime-400 font-mono mt-1">Order Ref: <span id="success-order-num">#EL-89241</span></p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-charcoal-800 border border-charcoal-700 text-xs text-left space-y-2">
+                <div class="flex justify-between text-gray-400">
+                    <span>Table Location:</span>
+                    <strong class="text-white" id="success-table">Select Table</strong>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <span>Estimated Serving:</span>
+                    <strong class="text-lime-400">15 - 20 Mins</strong>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <button onclick="openInvoiceModal()" class="w-full py-3 rounded-xl bg-charcoal-800 border border-lime-400/40 text-lime-300 font-bold text-xs hover:bg-lime-400/10 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-invoice"></i> View & Print Digital Bill
+                </button>
+                <button onclick="closeSuccessAndTrack()" class="w-full py-3 rounded-xl bg-lime-400 text-charcoal-950 font-extrabold text-xs hover:bg-lime-300 transition">
+                    Track Order Live Status
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- E. ANTIGRAVITY COMBO PAIRING POPUP MODAL -->
+    <div id="combo-pairing-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-md bg-charcoal-900 border border-lime-400/50 rounded-3xl p-6 shadow-2xl space-y-4 text-center">
+            <button onclick="closeComboModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-400/15 border border-lime-400/35 text-lime-300 text-[10px] font-extrabold uppercase tracking-wider">
+                <i class="fa-solid fa-wand-magic-sparkles text-lime-400"></i>
+                <span data-i18n="combo_badge">ELITE CHEF COMBO UPSELL</span>
+            </div>
+
+            <div>
+                <h3 class="font-display text-xl font-bold text-white uppercase tracking-wide" data-i18n="combo_title">Complete Your Meal!</h3>
+                <p id="combo-subtitle" class="text-xs text-gray-300 mt-1">Pair your dish with our most loved accompaniment.</p>
+            </div>
+
+            <!-- Main Added Item Summary -->
+            <div class="p-3 rounded-2xl bg-charcoal-800 border border-charcoal-700 flex items-center justify-between text-xs text-left">
+                <div>
+                    <span class="text-[10px] text-lime-400 font-bold uppercase block">Added to Order</span>
+                    <strong id="combo-main-name" class="text-white">Chicken Biriyani</strong>
+                </div>
+                <span id="combo-main-price" class="font-extrabold text-lime-400">₹190</span>
+            </div>
+
+            <!-- Two Recommendation Choice Pills -->
+            <div id="combo-pair-options" class="grid grid-cols-2 gap-2 text-xs">
+                <!-- Populated dynamically by script.js -->
+            </div>
+
+            <!-- Selected Recommended Pair Preview -->
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-charcoal-800 to-lime-950/30 border border-lime-400/40 text-left space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] text-lime-300 font-bold uppercase tracking-wider">Recommended Pairing</span>
+                    <span class="text-[10px] text-emerald-400 font-bold">Kitchen Ready</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <img id="combo-pair-img" src="" alt="Pair Item" class="w-14 h-14 rounded-xl object-cover border border-lime-400/30">
+                    <div class="flex-1 min-w-0">
+                        <h4 id="combo-pair-name" class="text-xs font-bold text-white truncate">Chilly Chicken</h4>
+                        <p id="combo-pair-desc" class="text-[11px] text-gray-300 line-clamp-2">Crispy diced chicken tossed with spicy soy-chili sauce.</p>
+                        <span id="combo-pair-price" class="text-xs font-extrabold text-lime-400">₹190</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-charcoal-800/80 border border-charcoal-700 flex items-center justify-between text-xs">
+                <span class="text-gray-400">Combo Total Price:</span>
+                <strong id="combo-total-price" class="text-base text-lime-400 font-extrabold">₹380</strong>
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="closeComboModal()" class="flex-1 py-3 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-gray-500 text-xs text-gray-300 font-semibold transition" data-i18n="skip_combo">
+                    Skip Pairing
+                </button>
+                <button id="accept-combo-btn" onclick="acceptComboPairing()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-lime-500 to-lime-400 hover:from-lime-400 hover:to-lime-300 text-charcoal-950 font-extrabold text-xs shadow-lg shadow-lime-500/20 transition flex items-center justify-center gap-1.5" data-i18n="add_combo">
+                    <i class="fa-solid fa-plus"></i> Add Combo Pair
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- F. DYNAMIC TABLE SELECTION MODAL -->
+    <div id="table-select-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-sm bg-charcoal-900 border border-lime-400/40 rounded-3xl p-6 shadow-2xl space-y-5 text-center">
+            <button onclick="closeTableSelectModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="w-12 h-12 mx-auto rounded-full bg-lime-400/20 text-lime-400 border border-lime-400/40 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-chair"></i>
+            </div>
+            
+            <div>
+                <h3 class="font-display text-xl font-bold text-white uppercase">Select Table Number</h3>
+                <p class="text-xs text-gray-300 mt-1">Confirm your dining table at Elite Restaurant to send KOT to the kitchen.</p>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 text-xs">
+                <button onclick="quickSelectTable('1')" class="py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-white font-semibold">T-1</button>
+                <button onclick="quickSelectTable('3')" class="py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-white font-semibold">T-3</button>
+                <button onclick="quickSelectTable('5')" class="py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-white font-semibold">T-5</button>
+                <button onclick="quickSelectTable('8')" class="py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-white font-semibold">T-8</button>
+                <button onclick="quickSelectTable('10')" class="py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-white font-semibold">T-10</button>
+                <button onclick="quickSelectTable('12')" class="py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-white font-semibold">T-12</button>
+                <button onclick="quickSelectTable('AC-1')" class="py-2 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-lime-400 text-lime-300 font-semibold">AC-1</button>
+                <button onclick="quickSelectTable('VIP-1')" class="py-2 rounded-xl bg-charcoal-800 border border-lime-400/40 hover:border-lime-400 text-lime-400 font-bold">VIP-1</button>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-pen absolute left-3.5 top-1/2 -translate-y-1/2 text-lime-400 text-xs"></i>
+                <input type="text" id="modal-table-input" placeholder="Or enter Custom Table (e.g. 15)" class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-600 text-xs text-white focus:border-lime-400 focus:outline-none">
+            </div>
+
+            <button onclick="confirmModalTable()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-lime-500 to-lime-400 text-charcoal-950 font-extrabold text-xs shadow-lg shadow-lime-500/20">
+                Confirm Table Number
+            </button>
+        </div>
+    </div>
+
+    <!-- G. PRINTABLE DIGITAL INVOICE & RECEIPT MODAL -->
+    <div id="invoice-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-lg bg-charcoal-900 border border-lime-400/40 rounded-3xl p-6 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto no-scrollbar">
+            <button onclick="closeInvoiceModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white print:hidden">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div id="printable-invoice" class="p-6 bg-white text-gray-900 rounded-2xl space-y-5 font-sans border border-gray-200">
+                <div class="text-center border-b border-gray-300 pb-4 space-y-1.5">
+                    <div class="w-24 h-18 mx-auto mb-2 p-1.5 rounded-xl bg-[#121212] border-2 border-[#D9531E] flex items-center justify-center overflow-hidden shadow">
+                        <img src="/elite-logo.png" alt="Elite Restaurant Logo" class="w-full h-full object-contain rounded-lg" onerror="this.onerror=null; this.src='./public/elite-logo.png'; this.onerror=function(){ this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block'; };" />
+                        <svg style="display:none;" viewBox="0 0 200 124" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elite Restaurant Star Logo">
+                            <g stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                                <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)"/>
+                                <path d="M26,97 Q92,116 176,86 Q130,88 78,88 Q45,88 26,97 Z"/>
+                            </g>
+                            <polygon points="62,12 73,39 102,40 79,58 87,86 62,69 37,86 45,58 22,40 51,39" transform="rotate(-14 62 50)" fill="#38b000" stroke="#D9531E" stroke-width="4" stroke-linejoin="round"/>
+                            <text x="64" y="70" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                            <text x="64" y="70" fill="#D9531E" font-family="'Dancing Script', cursive" font-weight="700" font-size="44" font-style="italic">Elite</text>
+                            <path d="M26,97 Q85,117 178,88 Q165,80 118,81 Q64,82 26,97 Z" fill="#18a320" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                            <text x="122" y="94" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">RESTAURANT</text>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-xl font-bold tracking-wide text-gray-900 uppercase">
+                        Elite Restaurant — Kakkalur, Thiruvallur
+                    </h2>
+                    <div class="inline-block px-3 py-0.5 rounded bg-[#D9531E] text-white text-[9px] font-bold tracking-widest uppercase">
+                        BIRIYANI | CHETTINAD | CHINESE | TANDOORI | BBQ
+                    </div>
+                    <p class="text-[11px] text-gray-600">Kakkalur, Thiruvallur 602001, Tamil Nadu</p>
+                    <p class="text-[10px] text-gray-500 font-mono">GSTIN: 33ELITE6020A1Z5 • FSSAI: 12424002000602</p>
+                    <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-gray-100 text-gray-800 text-[10px] font-extrabold tracking-widest uppercase border border-gray-300" data-i18n="invoice_title">
+                        TAX INVOICE RECEIPT
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-xs border-b border-gray-200 pb-3 text-gray-700">
+                    <div>
+                        <span class="block text-[10px] text-gray-500" data-i18n="order_ref">ORDER REFERENCE</span>
+                        <strong id="inv-order-id" class="text-gray-900 font-mono">#EL-89241</strong>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[10px] text-gray-500" data-i18n="table_no">TABLE NUMBER</span>
+                        <strong id="inv-table-num" class="text-lime-700 font-bold">Table 5</strong>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-gray-500" data-i18n="date_time">DATE & TIME</span>
+                        <span id="inv-date-time" class="font-medium"></span>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[10px] text-gray-500">PAYMENT METHOD</span>
+                        <span id="inv-payment-mode" class="font-semibold text-emerald-700">UPI / QR Code</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <table class="w-full text-xs text-left">
+                        <thead>
+                            <tr class="border-b border-gray-300 text-[10px] text-gray-500 uppercase">
+                                <th class="py-1">Item Description</th>
+                                <th class="py-1 text-center">Qty</th>
+                                <th class="py-1 text-right">Price</th>
+                                <th class="py-1 text-right">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inv-items-table" class="divide-y divide-gray-100">
+                            <!-- Items injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="border-t border-gray-300 pt-3 space-y-1.5 text-xs text-gray-700">
+                    <div class="flex justify-between">
+                        <span data-i18n="subtotal">Subtotal</span>
+                        <span id="inv-subtotal" class="font-semibold text-gray-900">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span data-i18n="gst">GST (5%)</span>
+                        <span id="inv-gst">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span data-i18n="service_charge">Service Charge (2.5%)</span>
+                        <span id="inv-service">₹0</span>
+                    </div>
+                    <div id="inv-discount-row" class="hidden flex justify-between text-emerald-700">
+                        <span data-i18n="discount">Promo Discount</span>
+                        <span id="inv-discount">-₹0</span>
+                    </div>
+                    <div class="flex justify-between text-sm font-extrabold text-gray-900 border-t border-gray-300 pt-2 mt-2">
+                        <span data-i18n="grand_total">Grand Total</span>
+                        <span id="inv-grandtotal" class="text-lime-700 text-base">₹0</span>
+                    </div>
+                </div>
+
+                <div class="text-center pt-2 text-[10px] text-gray-500 border-t border-gray-200 space-y-0.5">
+                    <p class="font-script text-lg text-lime-700 leading-none">Thank You! Visit Again</p>
+                    <p>Elite Restaurant — Kakkalur, Thiruvallur 602001</p>
+                    <p class="font-semibold text-gray-700">Powered by NEXABITE AI Hospitality Operating System</p>
+                </div>
+            </div>
+
+            <div class="flex gap-2 print:hidden pt-1">
+                <button onclick="closeInvoiceModal()" class="flex-1 py-3 rounded-xl bg-charcoal-800 border border-charcoal-600 hover:border-gray-500 text-xs text-gray-300 font-bold transition">
+                    Close Receipt
+                </button>
+                <button onclick="printInvoice()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-lime-500 to-lime-400 text-charcoal-950 font-extrabold text-xs shadow-lg shadow-lime-500/20 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-print"></i> Print / Save PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- H. NEXABITE AI WAITER CHAT WIDGET -->
+    <div id="ai-waiter-chat" class="fixed bottom-6 right-6 z-40 flex flex-col items-end">
+        <div id="chat-window" class="w-[90vw] sm:w-96 bg-charcoal-900/95 border border-lime-400/40 rounded-3xl shadow-2xl backdrop-blur-2xl hidden flex-col overflow-hidden mb-4 transition-all duration-300 h-[520px]">
+            <div class="p-4 bg-gradient-to-r from-charcoal-800 via-charcoal-900 to-charcoal-950 border-b border-lime-500/20 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-9 h-9 rounded-full bg-lime-400/20 border border-lime-400/40 flex items-center justify-center text-lime-400">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-lime-400 border border-black"></span>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-sm font-bold text-white uppercase tracking-wide">Elite AI Steward</h4>
+                        <p class="text-[10px] text-lime-400">Biriyani • Chettinad • BBQ Specialist</p>
+                    </div>
+                </div>
+                <button onclick="toggleAiWaiterChat()" class="text-gray-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-2 border-b border-charcoal-800 bg-charcoal-950 flex gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
+                <button onclick="sendAiPrompt('Recommend Biriyani')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-lime-400/10 border border-lime-400/30 text-lime-300 hover:bg-lime-400/20">Best Biriyani 🍛</button>
+                <button onclick="sendAiPrompt('Recommend Tandoori BBQ')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20">Tandoori & BBQ 🔥</button>
+                <button onclick="sendAiPrompt('Recommend spicy Chettinad')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 hover:bg-rose-500/20">Spicy Chettinad 🌶️</button>
+                <button onclick="sendAiPrompt('Suggest food under ₹200')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20">Under ₹200 💰</button>
+                <button onclick="sendAiPrompt('Show veg starters')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-lime-600/15 border border-lime-500/30 text-lime-300">Pure Veg 🌱</button>
+                <button onclick="sendAiPrompt('Recommend soups')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300">Hot Soups 🍲</button>
+            </div>
+
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+                <div class="flex items-start gap-2 max-w-[85%]">
+                    <div class="w-6 h-6 rounded-full bg-lime-400/20 text-lime-400 flex items-center justify-center text-[10px] shrink-0 mt-1">AI</div>
+                    <div class="p-3 rounded-2xl bg-charcoal-800 border border-charcoal-700 text-gray-200 leading-relaxed">
+                        Vanakkam! Welcome to <strong>Elite Restaurant</strong>, Kakkalur. Ask me about our Bucket Biriyani, Charcoal Alfaham BBQ, Chettinad Gravy, or combo pairings!
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-charcoal-800 bg-charcoal-950 flex gap-2">
+                <input type="text" id="chat-input" placeholder="Ask Elite AI waiter anything..." class="flex-1 px-3 py-2 rounded-xl bg-charcoal-900 border border-charcoal-700 text-xs text-white focus:outline-none focus:border-lime-400" onkeypress="if(event.key==='Enter') sendUserChat()">
+                <button onclick="sendUserChat()" class="px-3.5 py-2 rounded-xl bg-lime-400 hover:bg-lime-300 text-charcoal-950 font-bold text-xs transition">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <button onclick="toggleAiWaiterChat()" class="relative p-4 rounded-full bg-gradient-to-r from-lime-500 to-lime-400 text-charcoal-950 shadow-2xl shadow-lime-500/30 hover:scale-105 transition transform flex items-center justify-center group">
+            <span class="absolute -inset-1 rounded-full bg-lime-400/30 blur animate-pulse"></span>
+            <i class="fa-solid fa-robot text-2xl text-charcoal-950 group-hover:rotate-12 transition"></i>
+            <span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-bold">AI</span>
+        </button>
+    </div>
+
+    <!-- I. CALL WAITER MODAL -->
+    <div id="call-waiter-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-sm bg-charcoal-900 border border-lime-500/35 rounded-3xl p-6 shadow-2xl text-center space-y-4">
+            <button onclick="closeCallWaiterModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 mx-auto rounded-full bg-lime-400/20 text-lime-400 border border-lime-400/40 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white uppercase" data-i18n="call_waiter_title">Call Table Steward</h3>
+            <p class="text-xs text-gray-300">Select reason to notify your assigned server:</p>
+            
+            <div class="space-y-2 text-left">
+                <button onclick="confirmWaiterCall('Water Refill')" class="w-full p-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-xs text-gray-200 flex items-center gap-2">
+                    <i class="fa-solid fa-glass-water text-sky-400"></i> Water Bottle / Refill Request
+                </button>
+                <button onclick="confirmWaiterCall('Extra Raita / Gravy')" class="w-full p-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-xs text-gray-200 flex items-center gap-2">
+                    <i class="fa-solid fa-bowl-food text-lime-400"></i> Extra Raita, Gravy & Mayo
+                </button>
+                <button onclick="confirmWaiterCall('Table Cleaning / Plates')" class="w-full p-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-xs text-gray-200 flex items-center gap-2">
+                    <i class="fa-solid fa-spoon text-emerald-400"></i> Extra Plates, Cutlery & Napkins
+                </button>
+                <button onclick="confirmWaiterCall('Order Inquiry')" class="w-full p-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-xs text-gray-200 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-amber-400"></i> Menu or Parcel Inquiry
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- J. REQUEST BILL MODAL -->
+    <div id="request-bill-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-sm bg-charcoal-900 border border-lime-500/35 rounded-3xl p-6 shadow-2xl text-center space-y-4">
+            <button onclick="closeRequestBillModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 mx-auto rounded-full bg-lime-400/20 text-lime-400 border border-lime-400/40 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-receipt"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white uppercase" data-i18n="request_bill_title">Request Final Bill</h3>
+            <p class="text-xs text-gray-300">View your digital tax invoice or alert our steward for table settlement.</p>
+            
+            <div class="p-3 rounded-xl bg-charcoal-800 border border-charcoal-700 text-xs text-gray-300 space-y-1 text-left">
+                <div class="flex justify-between"><span>Current Bill Estimate:</span><strong id="bill-modal-total" class="text-lime-400">₹0</strong></div>
+                <div class="flex justify-between"><span>Table Location:</span><span id="bill-modal-table" class="text-white font-semibold">Select Table</span></div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <button onclick="confirmBillRequest()" class="w-full py-3 rounded-xl bg-gradient-to-r from-lime-500 to-lime-400 text-charcoal-950 font-extrabold text-xs shadow-lg shadow-lime-500/20">
+                    Open Digital Tax Invoice
+                </button>
+                <button onclick="notifyPhysicalBill()" class="w-full py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-600 text-gray-200 font-semibold text-xs hover:border-lime-400">
+                    Notify Waiter to Bring Paper Bill
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- K. LANGUAGE SELECTOR MODAL (Tamil/English Featured + 12 Languages) -->
+    <div id="language-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-md bg-charcoal-900 border border-lime-500/35 rounded-3xl p-6 shadow-2xl space-y-4">
+            <button onclick="closeLanguageModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center">
+                <h3 class="font-display text-xl font-bold text-white uppercase">Select Language</h3>
+                <p class="text-xs text-gray-400">Switch instantly between English, தமிழ் & 10+ languages</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs max-h-72 overflow-y-auto no-scrollbar">
+                <button onclick="selectLanguage('en')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-lime-400/40 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-lime-300 block">English</span>
+                    <span class="text-[10px] text-gray-400">Default</span>
+                </button>
+                <button onclick="selectLanguage('ta')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-lime-400/40 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-lime-300 block">தமிழ்</span>
+                    <span class="text-[10px] text-gray-400">Tamil</span>
+                </button>
+                <button onclick="selectLanguage('hi')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">हिंदी</span>
+                    <span class="text-[10px] text-gray-400">Hindi</span>
+                </button>
+                <button onclick="selectLanguage('ar')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">العربية</span>
+                    <span class="text-[10px] text-gray-400">Arabic (RTL)</span>
+                </button>
+                <button onclick="selectLanguage('ml')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">മലയാളം</span>
+                    <span class="text-[10px] text-gray-400">Malayalam</span>
+                </button>
+                <button onclick="selectLanguage('te')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">తెలుగు</span>
+                    <span class="text-[10px] text-gray-400">Telugu</span>
+                </button>
+                <button onclick="selectLanguage('kn')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">ಕನ್ನಡ</span>
+                    <span class="text-[10px] text-gray-400">Kannada</span>
+                </button>
+                <button onclick="selectLanguage('fr')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">Français</span>
+                    <span class="text-[10px] text-gray-400">French</span>
+                </button>
+                <button onclick="selectLanguage('de')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">Deutsch</span>
+                    <span class="text-[10px] text-gray-400">German</span>
+                </button>
+                <button onclick="selectLanguage('es')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">Español</span>
+                    <span class="text-[10px] text-gray-400">Spanish</span>
+                </button>
+                <button onclick="selectLanguage('ja')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">日本語</span>
+                    <span class="text-[10px] text-gray-400">Japanese</span>
+                </button>
+                <button onclick="selectLanguage('zh')" class="p-3 rounded-xl bg-charcoal-800 hover:bg-lime-400/20 border border-charcoal-600 hover:border-lime-400 text-left transition">
+                    <span class="font-bold text-white block">中文</span>
+                    <span class="text-[10px] text-gray-400">Chinese</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- L. LIGHTBOX MODAL -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative max-w-3xl w-full" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-lime-400 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[80vh] object-contain rounded-2xl border border-lime-400/30">
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

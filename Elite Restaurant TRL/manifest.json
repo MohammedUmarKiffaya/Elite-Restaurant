@@ -1,0 +1,9 @@
+{
+  "name": "Elite Restaurant | NEXABITE AI OS",
+  "short_name": "Elite Restaurant",
+  "description": "BIRIYANI | CHETTINAD | CHINESE | TANDOORI | BBQ — Kakkalur, Thiruvallur 602001",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#8CE02C"
+}
